@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Тайный Санта — 26 декабря</title>
+<meta name="description" content="Анкета участницы Тайного Санты. Встречаемся 26 декабря.">
+<meta name="theme-color" content="#0e3b2c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #0e3b2c;
+    --pine-deep: #082a1f;
+    --cream: #fffaf0;
+    --paper: #ffffff;
+    --ink: #22302a;
+    --muted: #55645d;
+    --berry: #b71f2b;
+    --berry-dark: #94161f;
+    --gold: #c79a3b;
+    --line: #d9d2c0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1b5a44 0%, transparent 70%),
+      linear-gradient(180deg, var(--pine) 0%, var(--pine-deep) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* снег */
+  .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .flake {
+    position: absolute; top: -12px;
+    border-radius: 50%; background: #fff; opacity: .75;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate3d(var(--drift, 20px), 105vh, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 620px; margin: 0 auto;
+    padding: 28px 16px 48px;
+  }
+
+  header { text-align: center; color: #fff; padding: 8px 4px 22px; }
+  .lights { font-size: 30px; letter-spacing: 10px; margin-bottom: 6px; }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 800; font-size: clamp(40px, 11vw, 60px);
+    line-height: 1.05; margin: 0 0 10px;
+    color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  h1 span { color: #f3cf7a; }
+  .lead { font-size: 21px; margin: 0; color: #e8f1ec; }
+
+  .card {
+    background: var(--cream);
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin-top: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.28);
+    border-top: 6px solid var(--berry);
+  }
+  h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 28px; line-height: 1.2; margin: 0 0 14px; color: var(--pine);
+  }
+
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .facts li {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px;
+  }
+  .facts .ico { font-size: 34px; line-height: 1; flex: none; }
+  .facts .lbl { display: block; font-size: 16px; color: var(--muted); font-weight: 700; }
+  .facts .val { display: block; font-size: 22px; font-weight: 800; color: var(--ink); }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; }
+  .steps li::before {
+    content: counter(s);
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--pine); color: #fff; font-weight: 800; font-size: 20px;
+    display: grid; place-items: center;
+  }
+  .steps p { margin: 5px 0 0; }
+
+  label { display: block; font-weight: 800; font-size: 20px; margin: 22px 0 6px; }
+  label .opt { font-weight: 600; color: var(--muted); font-size: 17px; }
+  .hint { margin: 0 0 8px; color: var(--muted); font-size: 17px; }
+  input[type=text], textarea {
+    width: 100%;
+    font: inherit; font-size: 20px; color: var(--ink);
+    background: var(--paper);
+    border: 2px solid #b9b19c; border-radius: 14px;
+    padding: 14px 16px;
+    -webkit-appearance: none; appearance: none;
+  }
+  input[type=text] { height: 60px; }
+  textarea { min-height: 140px; resize: vertical; }
+  textarea.small { min-height: 96px; }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--pine);
+    box-shadow: 0 0 0 4px rgba(14,59,44,.18);
+  }
+  .bad { border-color: var(--berry) !important; }
+  .err { display: none; color: var(--berry-dark); font-weight: 700; font-size: 17px; margin: 6px 0 0; }
+  .err.on { display: block; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  button {
+    font: inherit; cursor: pointer; border: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .send {
+    width: 100%; margin-top: 26px;
+    min-height: 68px; padding: 14px 20px;
+    font-size: 23px; font-weight: 800; color: #fff;
+    background: var(--berry); border-radius: 18px;
+    box-shadow: 0 6px 0 var(--berry-dark);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .send:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--berry-dark); }
+  .send:focus-visible, .again:focus-visible { outline: 4px solid #f3cf7a; outline-offset: 3px; }
+  .send[disabled] { opacity: .7; cursor: default; }
+  .fail {
+    display: none; margin-top: 16px; padding: 14px 16px;
+    background: #fde9e9; border: 2px solid var(--berry); border-radius: 14px;
+    color: #6d1017; font-weight: 700;
+  }
+  .fail.on { display: block; }
+  .safe { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 16px; }
+
+  #done { text-align: center; display: none; }
+  #done .big { font-size: 72px; line-height: 1; margin-bottom: 8px; }
+  #done p { margin: 0 0 12px; font-size: 20px; }
+  .again {
+    margin-top: 8px; padding: 12px 18px; min-height: 52px;
+    background: transparent; color: var(--pine); font-weight: 800; font-size: 18px;
+    border: 2px solid var(--pine); border-radius: 14px;
+  }
+
+  footer { text-align: center; color: #cfe0d7; font-size: 17px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="lights" aria-hidden="true">🎄🎁🎄</div>
+    <h1>Тайный <span>Санта</span></h1>
+    <p class="lead">Дарим друг другу подарки и&nbsp;хорошее настроение</p>
+  </header>
+
+  <section class="card" aria-label="Главное">
+    <ul class="facts">
+      <li><span class="ico" aria-hidden="true">📅</span><span><span class="lbl">Когда</span><span class="val">26 декабря</span></span></li>
+      <li><span class="ico" aria-hidden="true">📍</span><span><span class="lbl">Где</span><span class="val">«Гусь», Харьков</span></span></li>
+      <li><span class="ico" aria-hidden="true">💰</span><span><span class="lbl">Бюджет подарка</span><span class="val" id="budget"></span></span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><p><b>Заполните анкету</b> ниже — это займёт пару минут.</p></li>
+      <li><p><b>Мы проведём жеребьёвку</b> и&nbsp;сообщим каждой, кому она готовит подарок.</p></li>
+      <li><p><b>26 декабря встречаемся в&nbsp;«Гусе»</b> и&nbsp;дарим подарки лично.</p></li>
+    </ol>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2>Ваша анкета</h2>
+    <form id="form" novalidate>
+      <label for="firstName" style="margin-top:4px">Имя</label>
+      <input type="text" id="firstName" name="firstName" autocomplete="given-name" maxlength="60" autocapitalize="words">
+      <p class="err" id="e-firstName">Напишите, пожалуйста, имя</p>
+
+      <label for="lastName">Фамилия</label>
+      <input type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="60" autocapitalize="words">
+      <p class="err" id="e-lastName">Напишите, пожалуйста, фамилию</p>
+
+      <label for="wishlist">Что вы хотели бы получить?</label>
+      <p class="hint" id="h-wishlist">Напишите 2–3 идеи — Санте будет проще выбрать.</p>
+      <textarea id="wishlist" name="wishlist" maxlength="1500" aria-describedby="h-wishlist" placeholder="Например: красивая чашка, книга, тёплые носки"></textarea>
+      <p class="err" id="e-wishlist">Напишите хотя бы одну идею подарка</p>
+
+      <label for="avoid">Что точно не дарить? <span class="opt">(необязательно)</span></label>
+      <p class="hint" id="h-avoid">Аллергии, то, чего уже много, или просто не любите.</p>
+      <textarea id="avoid" name="avoid" class="small" maxlength="600" aria-describedby="h-avoid" placeholder="Например: сладкое, свечи"></textarea>
+
+      <div class="hp" aria-hidden="true"><label>Не заполняйте это поле <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="send" id="send" type="submit">Отправить анкету 🎁</button>
+      <div class="fail" id="fail" role="alert">Не получилось отправить. Проверьте интернет и&nbsp;нажмите кнопку ещё раз — то, что вы написали, сохранилось.</div>
+      <p class="safe">Анкету видят только организаторы.</p>
+    </form>
+  </section>
+
+  <section class="card" id="done" role="status" aria-live="polite">
+    <div class="big" aria-hidden="true">🎄</div>
+    <h2 id="doneTitle">Спасибо! Анкета принята</h2>
+    <p>Больше ничего делать не нужно. После жеребьёвки мы сообщим, кому вы готовите подарок.</p>
+    <p><b>До встречи 26 декабря в&nbsp;«Гусе»!</b></p>
+    <button class="again" id="again" type="button">Хочу исправить анкету</button>
+  </section>
+
+  <footer>С наступающим Новым годом! ✨</footer>
+</div>
+
+<script>
+  // ====== НАСТРОЙКИ ======
+  var BUDGET = 'Сообщим чуть позже';   // например: 'до 500 грн'
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxBa7sbMtTBnxoFf5FH6may5vdpKo511BWEYBKIghgN2PNlcb2AaTY78XnrImBY_Vdd2A/exec';
+  // =======================
+
+  var $ = function (id) { return document.getElementById(id); };
+  $('budget').textContent = BUDGET;
+
+  // снег
+  (function () {
+    var box = $('snow'), n = window.innerWidth < 600 ? 22 : 40;
+    for (var i = 0; i < n; i++) {
+      var f = document.createElement('i');
+      var size = 3 + Math.random() * 5;
+      f.className = 'flake';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      box.appendChild(f);
+    }
+  })();
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var FIELDS = ['firstName', 'lastName', 'wishlist', 'avoid'];
+  var REQUIRED = ['firstName', 'lastName', 'wishlist'];
+
+  // черновик: не теряем написанное
+  try {
+    var draft = JSON.parse(store.get('santa-draft') || '{}');
+    FIELDS.forEach(function (k) { if (draft[k]) $(k).value = draft[k]; });
+  } catch (e) {}
+  $('form').addEventListener('input', function (ev) {
+    var d = {};
+    FIELDS.forEach(function (k) { d[k] = $(k).value; });
+    store.set('santa-draft', JSON.stringify(d));
+    if (ev.target && ev.target.id && $('e-' + ev.target.id)) {
+      ev.target.classList.remove('bad');
+      $('e-' + ev.target.id).classList.remove('on');
+    }
+  });
+
+  function showDone(name) {
+    $('doneTitle').textContent = name ? 'Спасибо, ' + name + '! Анкета принята' : 'Спасибо! Анкета принята';
+    $('formCard').style.display = 'none';
+    $('done').style.display = 'block';
+    $('done').scrollIntoView({ block: 'center' });
+  }
+  if (store.get('santa-sent')) {
+    $('doneTitle').textContent = 'Спасибо, ' + store.get('santa-sent') + '! Анкета принята';
+    $('formCard').style.display = 'none';
+    $('done').style.display = 'block';
+  }
+  $('again').addEventListener('click', function () {
+    $('done').style.display = 'none';
+    $('formCard').style.display = 'block';
+    $('firstName').focus();
+  });
+
+  var sending = false;
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    $('fail').classList.remove('on');
+
+    var firstBad = null;
+    REQUIRED.forEach(function (k) {
+      var empty = !$(k).value.trim();
+      $(k).classList.toggle('bad', empty);
+      $('e-' + k).classList.toggle('on', empty);
+      if (empty && !firstBad) firstBad = $(k);
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var payload = { website: $('website').value };
+    FIELDS.forEach(function (k) { payload[k] = $(k).value.trim(); });
+
+    sending = true;
+    var btn = $('send'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('rejected');
+        store.set('santa-sent', payload.firstName);
+        showDone(payload.firstName);
+      })
+      .catch(function () {
+        $('fail').classList.add('on');
+        $('fail').scrollIntoView({ block: 'center' });
+      })
+      .then(function () {
+        clearTimeout(timer);
+        sending = false; btn.disabled = false; btn.textContent = label;
+      });
+  });
+</script>
+</body>
+</html>
