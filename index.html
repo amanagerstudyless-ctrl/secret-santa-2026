@@ -156,6 +156,20 @@
     border: 2px solid var(--pine); border-radius: 14px;
   }
 
+  #reveal { display: none; text-align: center; }
+  #reveal .who {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+    font-size: clamp(34px, 9vw, 46px); line-height: 1.15; color: var(--berry); margin: 6px 0 4px;
+  }
+  #reveal .box {
+    text-align: left; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px; margin-top: 14px;
+  }
+  #reveal .box b { display: block; color: var(--muted); font-size: 16px; margin-bottom: 4px; }
+  #reveal .box p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 20px; }
+  #revealBody { display: none; }
+  .secret { color: var(--muted); font-size: 17px; margin: 16px 0 0; }
+
   footer { text-align: center; color: #cfe0d7; font-size: 17px; margin-top: 26px; }
 </style>
 </head>
@@ -177,7 +191,23 @@
     </ul>
   </section>
 
-  <section class="card">
+  <section class="card" id="reveal" role="status" aria-live="polite">
+    <div id="revealIntro">
+      <div style="font-size:64px;line-height:1" aria-hidden="true">🎅</div>
+      <h2 id="revealHello">Жеребьёвка состоялась!</h2>
+      <p id="revealMsg">Нажмите кнопку, чтобы узнать, кому вы готовите подарок.</p>
+      <button class="send" id="revealBtn" type="button" style="margin-top:10px">Узнать, кому я дарю 🎁</button>
+    </div>
+    <div id="revealBody">
+      <p style="margin:0;font-size:20px">Вы — Тайный Санта для:</p>
+      <div class="who" id="revealWho"></div>
+      <div class="box"><b>Что хотелось бы получить</b><p id="revealWish"></p></div>
+      <div class="box" id="revealAvoidBox"><b>Что точно не дарить</b><p id="revealAvoid"></p></div>
+      <p class="secret">🤫 Это секрет — никому не рассказывайте, кому вы дарите.</p>
+    </div>
+  </section>
+
+  <section class="card" id="howCard">
     <h2>Как это работает</h2>
     <ol class="steps">
       <li><p><b>Заполните анкету</b> ниже — это займёт пару минут.</p></li>
@@ -227,12 +257,45 @@
 
 <script>
   // ====== НАСТРОЙКИ ======
-  var BUDGET = 'Сообщим чуть позже';   // например: 'до 500 грн'
+  var BUDGET = '500 грн';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxBa7sbMtTBnxoFf5FH6may5vdpKo511BWEYBKIghgN2PNlcb2AaTY78XnrImBY_Vdd2A/exec';
   // =======================
 
   var $ = function (id) { return document.getElementById(id); };
   $('budget').textContent = BUDGET;
+
+  // личная ссылка после жеребьёвки: ?k=ключ
+  (function () {
+    var m = /[?&]k=([a-z0-9]{12,40})/.exec(location.search);
+    if (!m) return;
+    window.SANTA_REVEAL = true;
+    ['howCard', 'formCard', 'done'].forEach(function (id) { $(id).style.display = 'none'; });
+    $('reveal').style.display = 'block';
+    var btn = $('revealBtn'), busy = false;
+    btn.addEventListener('click', function () {
+      if (busy) return;
+      busy = true; btn.disabled = true; btn.textContent = 'Секундочку…';
+      fetch(ENDPOINT + '?k=' + m[1], { redirect: 'follow' })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            $('revealMsg').textContent = 'Ссылка не сработала. Напишите, пожалуйста, организатору — она пришлёт новую.';
+            btn.style.display = 'none';
+            return;
+          }
+          $('revealWho').textContent = res.first + ' ' + res.last;
+          $('revealWish').textContent = res.wishlist || '—';
+          if (res.avoid) $('revealAvoid').textContent = res.avoid;
+          else $('revealAvoidBox').style.display = 'none';
+          $('revealIntro').style.display = 'none';
+          $('revealBody').style.display = 'block';
+        })
+        .catch(function () {
+          $('revealMsg').textContent = 'Не получилось загрузить. Проверьте интернет и нажмите кнопку ещё раз.';
+          busy = false; btn.disabled = false; btn.textContent = 'Узнать, кому я дарю 🎁';
+        });
+    });
+  })();
 
   // снег
   (function () {
@@ -279,7 +342,7 @@
     $('done').style.display = 'block';
     $('done').scrollIntoView({ block: 'center' });
   }
-  if (store.get('santa-sent')) {
+  if (!window.SANTA_REVEAL && store.get('santa-sent')) {
     $('doneTitle').textContent = 'Спасибо, ' + store.get('santa-sent') + '! Анкета принята';
     $('formCard').style.display = 'none';
     $('done').style.display = 'block';
